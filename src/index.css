@@ -9,6 +9,32 @@
   --border-color: rgba(255, 255, 255, 0.05);
 }
 
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  z-index: 10000;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(201, 168, 76, 0.1);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -277,8 +303,9 @@ button {
   color: var(--accent-color);
 }
 
-/* Feature Sections- [x] Create `InteractiveBackground.tsx` and move particle logic from `Hero.tsx`
-- [/] Update `index.css` with Modal and Landing Page styles: 80vh;
+/* Feature Sections */
+.feature-section {
+  min-height: 80vh;
   display: flex;
   align-items: center;
   position: relative;
